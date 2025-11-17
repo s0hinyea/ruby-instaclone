@@ -17,9 +17,12 @@ Rails.application.routes.draw do
   get "home/about"
   get "home/tos"
 
-  get "posts/myposts" 
 
-  resources :posts 
+  resources :posts do
+    collection do
+      get :myposts
+    end 
+  end 
 
 
  

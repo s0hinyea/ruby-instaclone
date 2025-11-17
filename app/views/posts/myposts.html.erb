@@ -7,9 +7,7 @@
 
 <div id="posts">
   <% @posts.each do |post| %>
-    <% if post.user_id == current_user.id %>
     <%= render post %>
     <% end %>
-  <% end %>
 </div>
 

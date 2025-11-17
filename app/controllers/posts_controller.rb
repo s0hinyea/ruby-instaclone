@@ -31,7 +31,7 @@ class PostsController < ApplicationController
   if @post.save
     redirect_to @post, notice: 'Post was successfully created.'
   else
-    render :new
+    render :new, status: :unprocessable_entity
   end
 end
 
@@ -66,6 +66,6 @@ end
 
     # Only allow a list of trusted parameters through.
     def post_params
-      params.expect(post: [ :title, :description, :keywords, :user_id, images: [] ])
+      params.require(:post).permit(:title, :description, :keywords, images: [])
     end
 end
